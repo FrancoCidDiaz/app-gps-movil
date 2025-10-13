@@ -1,21 +1,18 @@
 package com.example.myapplication.data
 
-import kotlin.text.get
-
-
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore   // 👈 ESTE IMPORT
+import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 
 private const val DS_NAME = "user_prefs"
-val Context.userDataStore by preferencesDataStore(DS_NAME)
+val Context.userDataStore by preferencesDataStore(name = DS_NAME)
 
 data class User(val name: String, val email: String)
 
@@ -26,7 +23,9 @@ object UserPrefs {
 
     fun currentUser(context: Context): Flow<User?> =
         context.userDataStore.data
-            .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
+            .catch { e: Throwable ->
+                if (e is IOException) emit(emptyPreferences()) else throw e
+            }
             .map { prefs ->
                 val logged = prefs[KEY_LOGGED] ?: false
                 val name = prefs[KEY_NAME]

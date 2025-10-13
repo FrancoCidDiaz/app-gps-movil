@@ -1,18 +1,22 @@
 package com.example.myapplication.ui
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.example.myapplication.MapActivity
 import com.example.myapplication.util.GeoUtils
 import com.example.myapplication.ui.theme.MyApplicationTheme
 import com.google.android.gms.location.LocationServices
@@ -40,6 +44,9 @@ class DistanceActivity : ComponentActivity() {
                         getDistance { km ->
                             distance = if (km != null) "%.2f km".format(km) else "No disponible"
                         }
+                    },
+                    onOpenMap = {
+                        startActivity(Intent(this@DistanceActivity, MapActivity::class.java))
                     }
                 )
             }
@@ -67,7 +74,13 @@ class DistanceActivity : ComponentActivity() {
 }
 
 @Composable
-fun DistanceScreen(depotLat: String, depotLon: String, distance: String, onCalculate: (String, String) -> Unit) {
+fun DistanceScreen(
+    depotLat: String, 
+    depotLon: String, 
+    distance: String, 
+    onCalculate: (String, String) -> Unit,
+    onOpenMap: () -> Unit
+) {
     var lat by remember { mutableStateOf(depotLat) }
     var lon by remember { mutableStateOf(depotLon) }
 
@@ -77,9 +90,24 @@ fun DistanceScreen(depotLat: String, depotLon: String, distance: String, onCalcu
         OutlinedTextField(value = lat, onValueChange = { lat = it }, label = { Text("Latitud") })
         OutlinedTextField(value = lon, onValueChange = { lon = it }, label = { Text("Longitud") })
         Spacer(Modifier.height(20.dp))
+        
+        // Botón para calcular distancia
         Button(onClick = { onCalculate(lat, lon) }, modifier = Modifier.fillMaxWidth()) {
             Text("Calcular distancia")
         }
+        
+        Spacer(Modifier.height(12.dp))
+        
+        // Botón para abrir el mapa
+        OutlinedButton(
+            onClick = onOpenMap, 
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Icon(Icons.Default.Map, contentDescription = "Mapa")
+            Spacer(Modifier.width(8.dp))
+            Text("Ver en Mapa")
+        }
+        
         Spacer(Modifier.height(16.dp))
         Text("Resultado: $distance")
     }

@@ -12,6 +12,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -27,11 +28,16 @@ class LoginActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MyApplicationTheme {
-                LoginScreen(
-                    onLogin = { email, pass ->
-                        signIn(email, pass)
-                    }
-                )
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    LoginScreen(
+                        onLogin = { email, pass ->
+                            signIn(email, pass)
+                        }
+                    )
+                }
             }
         }
     }
@@ -101,7 +107,11 @@ fun LoginScreen(
 
             if (error != null) {
                 Spacer(Modifier.height(8.dp))
-                Text(error!!, color = MaterialTheme.colorScheme.error)
+                Text(
+                    text = error!!,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall
+                )
             }
 
             Spacer(Modifier.height(16.dp))
@@ -115,14 +125,14 @@ fun LoginScreen(
                     error = null
                     loading = true
                     onLogin(email, pass)
-                    // El callback muestra el Toast/abre Main; aquí sólo bloqueamos el botón un segundo
-                    // para evitar doble click visual
-                    loading = false
                 },
                 enabled = !loading,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(if (loading) "Ingresando" else "Login")
+                Text(
+                    text = if (loading) "Ingresando..." else "Iniciar sesión",
+                    color = Color.White
+                )
             }
         }
     }

@@ -29,6 +29,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
 
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyDHfeavvzzk0lg4UCY0vpeYy2OhYgzXUWM" />
+
+
+
         <!-- Login: pantalla inicial -->
         <activity
             android:name=".LoginActivity"
@@ -46,6 +52,13 @@
             android:name=".MainActivity"
             android:exported="false"
             android:label="@string/app_name"
+            android:theme="@style/Theme.MyApplication" />
+
+        <!-- Map: muestra la ubicación en Google Maps -->
+        <activity
+            android:name=".MapActivity"
+            android:exported="false"
+            android:label="Mapa de Ubicación"
             android:theme="@style/Theme.MyApplication" />
     </application>
 
